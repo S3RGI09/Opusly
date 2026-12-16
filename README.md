@@ -1,5 +1,7 @@
 # Opusly
 
+[![CI](https://github.com/S3RGI09/Opusly/actions/workflows/ci.yml/badge.svg)](https://github.com/S3RGI09/Opusly/actions/workflows/ci.yml)
+
 **A simple Bash utility for batch audio conversion to the Opus format using FFmpeg.**
 
 Opusly converts supported audio files to `.opus` at a target bitrate of **128 kbit/s**. It can process a directory recursively or a comma-separated list of input files.
@@ -89,3 +91,10 @@ The output bitrate is fixed in the current script. Opus is a lossy codec, so con
 ## License
 
 See the repository's [LICENSE](LICENSE) file.
+
+
+## Project resources
+
+- [Changelog](CHANGELOG.md)
+- [Contributing guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
