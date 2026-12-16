@@ -1,40 +1,91 @@
 # Opusly
 
-This script allows you to easily convert audio files (MP3, AAC, FLAC) to the OPUS format.
+**A simple Bash utility for batch audio conversion to the Opus format using FFmpeg.**
 
-## Prerequisites
+Opusly converts supported audio files to `.opus` at a target bitrate of **128 kbit/s**. It can process a directory recursively or a comma-separated list of input files.
 
-Make sure you have **ffmpeg** installed. You can install it via the following commands:
+![Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white)
+![Codec](https://img.shields.io/badge/Codec-Opus-blue)
 
-- On Linux (Debian/Ubuntu-based):
-  sudo apt-get install ffmpeg
+## Features
 
-- On macOS (using Homebrew):
-  brew install ffmpeg
+- Converts MP3, AAC and FLAC files.
+- Recursively searches an input directory for supported files.
+- Accepts a comma-separated list of individual file paths.
+- Creates the output directory when it does not exist.
+- Uses FFmpeg's `libopus` encoder at `128k`.
 
-- On Windows, download the installer from [FFmpeg.org](https://ffmpeg.org/download.html).
+## Requirements
+
+- Bash
+- [FFmpeg](https://ffmpeg.org/) with the `libopus` encoder available
+
+### Install FFmpeg
+
+Debian / Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install ffmpeg
+```
+
+macOS with Homebrew:
+
+```bash
+brew install ffmpeg
+```
+
+Windows users can install FFmpeg from the [official download page](https://ffmpeg.org/download.html) and run the script in a Bash-compatible environment.
+
+## Installation
+
+```bash
+git clone https://github.com/S3RGI09/Opusly.git
+cd Opusly
+chmod +x opusly.sh
+```
 
 ## Usage
 
-### Convert a Single File
-
-To convert a single file to OPUS, run the following command:
 ```bash
-./Opusly.sh <input_file> <output_directory>
+./opusly.sh <input_directory|file1,file2,...> <output_directory>
 ```
-- `<input_file>`: Path to the audio file (MP3, AAC, FLAC, etc.) that you want to convert.
-- `<output_directory>`: Path to the directory where the OPUS file will be saved.
 
-Example:
+### Convert a directory
+
+The directory is searched recursively for MP3, AAC and FLAC files:
+
 ```bash
-./Opusly.sh song.mp3 /path/to/output
+./opusly.sh ./Music ./Converted
 ```
-This will convert `song.mp3` to `song.opus` in the specified output directory.
 
-## Notes
+### Convert selected files
 
-- The script supports MP3, AAC, and FLAC files.
-- The output file will have the same name as the original file but with a `.opus` extension.
-- The default bitrate for OPUS conversion is set to `128k`.
+Pass file paths as a comma-separated first argument:
 
-Enjoy your OPUS files!
+```bash
+./opusly.sh "track-one.mp3,track-two.flac,voice-note.aac" ./Converted
+```
+
+The converted files are written to the output directory with the same base name and a `.opus` extension.
+
+## Encoding details
+
+The script invokes FFmpeg with:
+
+```bash
+-c:a libopus -b:a 128k
+```
+
+The output bitrate is fixed in the current script. Opus is a lossy codec, so converting from another lossy format such as MP3 does not restore lost audio quality. Keep your original files if you may need them later.
+
+## Limitations
+
+- Supported extensions are currently MP3, AAC and FLAC.
+- The script does not expose bitrate or codec options through command-line flags.
+- Conversion errors are reported by FFmpeg; the script does not provide a separate conversion report.
+- Files with identical base names may produce the same output filename.
+
+## License
+
+See the repository's [LICENSE](LICENSE) file.
