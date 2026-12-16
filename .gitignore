@@ -1,0 +1,8 @@
+# Converted audio output
+*.opus
+
+# Shell/editor files
+.DS_Store
+*.log
+.vscode/
+.idea/
